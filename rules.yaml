@@ -1,0 +1,96 @@
+# Audit rules (repolinter-inspired). Each rule maps to a check implemented
+# in src/portfolio_agent/auditor.py. A rule that is not satisfied produces
+# a finding with a stable ID (short hash of repo + rule).
+#
+# severity: high | medium | low
+# improvement_type: docs | changelog | screenshot_instructions | example | test | code_quality
+# requires_code: skip the rule for repos with no source code (e.g. a profile README repo)
+
+rules:
+  - id: has_changelog
+    description: "Add a CHANGELOG.md documenting the project's evolution"
+    severity: high
+    improvement_type: changelog
+    requires_code: true
+    hiring_impact: >
+      A changelog shows sustained, deliberate iteration rather than a
+      one-shot code dump; reviewers use it to judge how a candidate
+      maintains real software.
+
+  - id: readme_has_screenshot
+    description: "Add a screenshot or demo output image to the README"
+    severity: high
+    improvement_type: screenshot_instructions
+    hiring_impact: >
+      Most reviewers spend under a minute per repo; a screenshot or demo
+      image is the fastest way to communicate that the project actually
+      runs and does something useful.
+
+  - id: stale_over_30_days
+    description: "Refresh the repo; last commit is more than 30 days old"
+    severity: medium
+    improvement_type: docs
+    hiring_impact: >
+      A recently touched portfolio signals the candidate is actively
+      building; a stale one suggests abandoned toy projects.
+
+  - id: examples_present
+    description: "Add a runnable example under examples/"
+    severity: medium
+    improvement_type: example
+    requires_code: true
+    hiring_impact: >
+      A copy-pasteable example lets a reviewer verify the project works in
+      seconds and demonstrates empathy for users of the code.
+
+  - id: has_tests
+    description: "Add an automated test suite"
+    severity: high
+    improvement_type: test
+    requires_code: true
+    hiring_impact: >
+      Tests are the clearest single signal of professional engineering
+      habits that hiring managers look for in a portfolio.
+
+  - id: test_count_reported
+    description: "Report the test suite (count or badge) in the README"
+    severity: low
+    improvement_type: docs
+    requires_code: true
+    hiring_impact: >
+      Surfacing the test suite in the README makes the quality signal
+      visible without the reviewer having to clone and run anything.
+
+  - id: readme_quickstart_present
+    description: "Add a quickstart / installation section to the README"
+    severity: high
+    improvement_type: docs
+    requires_code: true
+    hiring_impact: >
+      If a reviewer cannot see how to run the project in the first screen
+      of the README, most will not try at all.
+
+  - id: badges_present
+    description: "Add informative badges (tests, language, license) to the README"
+    severity: low
+    improvement_type: docs
+    hiring_impact: >
+      Badges give an at-a-glance credibility signal and make the repo look
+      maintained; they are cheap but visible polish.
+
+  - id: has_roadmap_issue_placeholder
+    description: "Reference a public roadmap (README section or rolling issue)"
+    severity: low
+    improvement_type: docs
+    hiring_impact: >
+      A visible roadmap shows product thinking and an intent to keep
+      building, which distinguishes a project from a finished exercise.
+
+  - id: has_ci
+    description: "Add a CI workflow that runs the test suite"
+    severity: low
+    improvement_type: code_quality
+    requires_code: true
+    hiring_impact: >
+      A green CI run is third-party proof the tests pass, not just a
+      claim in the README.

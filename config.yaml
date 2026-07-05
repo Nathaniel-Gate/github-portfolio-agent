@@ -1,0 +1,59 @@
+# Weekly portfolio agent configuration.
+#
+# Each repo lists its own verified test command (run from the repo root)
+# and the improvement types the agent may apply to it. A repo with
+# test_command: null may only receive docs-type improvements — the agent
+# never changes code it cannot verify.
+
+model: claude-sonnet-5
+autopush: false
+claude_timeout_seconds: 300
+
+caps:
+  max_diff_lines: 400
+  max_files: 10
+
+protected_paths:
+  - ".env*"
+  - "data/"
+  - "*.pem"
+  - "credentials*"
+  - ".git/"
+  - "node_modules/"
+  - "venv/"
+  - ".venv/"
+  - "output/"
+  - "outbox/"
+  - "*.lock"
+  - "package-lock.json"
+
+repos:
+  - name: job-market-intelligence
+    path: /Users/nathanielgate/Projects/github-portfolio/job-market-intelligence
+    test_command: "venv/bin/python -m pytest -q"
+    allowed_improvement_types: [docs, changelog, screenshot_instructions, example, test, code_quality]
+
+  - name: ai-outreach-engine
+    path: /Users/nathanielgate/Projects/github-portfolio/ai-outreach-engine
+    test_command: ".venv/bin/python -m pytest -q"
+    allowed_improvement_types: [docs, changelog, screenshot_instructions, example, test, code_quality]
+
+  - name: marketing-mix-modeling
+    path: /Users/nathanielgate/Projects/github-portfolio/marketing-mix-modeling
+    test_command: "Rscript tests/test_transformations.R"
+    allowed_improvement_types: [docs, changelog, screenshot_instructions, example, test, code_quality]
+
+  - name: ab-testing-toolkit
+    path: /Users/nathanielgate/Projects/github-portfolio/ab-testing-toolkit
+    test_command: ".venv/bin/python -m pytest -q"
+    allowed_improvement_types: [docs, changelog, screenshot_instructions, example, test, code_quality]
+
+  - name: open-banking-dashboard
+    path: /Users/nathanielgate/Projects/github-portfolio/open-banking-dashboard
+    test_command: "npm test"
+    allowed_improvement_types: [docs, changelog, screenshot_instructions, example, test, code_quality]
+
+  - name: Nathaniel-Gate
+    path: /Users/nathanielgate/Projects/github-portfolio/Nathaniel-Gate
+    test_command: null
+    allowed_improvement_types: [docs, changelog, screenshot_instructions]
